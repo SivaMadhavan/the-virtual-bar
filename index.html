@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE VIRTUAL BAR — Drink · Mixture · Side Dish</title>
+  <meta name="description" content="A clean 3-step neon sky-blue virtual bar curated for India: select a drink, customize your mixture with automatic pour animation, and pair the ideal side dish." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%230B1220%22/><path d=%22M30 28h40L50 56v18M38 74h24%22 stroke=%22%2338BDF8%22 stroke-width=%226%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+</head>
+<body>
+  <!-- Sticky Header with 3-Step Track -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" id="brand-home-btn" aria-label="The Virtual Bar">
+        <span class="brand-emblem" id="brand-emblem-icon"></span>
+        <span class="brand-text">
+          <span class="brand-name">The Virtual Bar</span>
+          <span class="brand-sub">Discover · Mix · Pair</span>
+        </span>
+      </a>
+
+      <nav class="step-track" aria-label="3-Step Bar Flow">
+        <button class="step-pill active" data-goto-step="1">
+          <span class="step-num">1</span><span>Select Drink</span>
+        </button>
+        <span class="step-connector" aria-hidden="true"></span>
+        <button class="step-pill" data-goto-step="2">
+          <span class="step-num">2</span><span>Select Mixture</span>
+        </button>
+        <span class="step-connector" aria-hidden="true"></span>
+        <button class="step-pill" data-goto-step="3">
+          <span class="step-num">3</span><span>Select Side Dish</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-secondary btn-sm" id="header-summary-btn">Summary</button>
+        <button class="btn btn-ghost btn-sm" id="header-reset-btn">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile 3-Step Strip -->
+  <div class="mobile-step-strip" aria-label="Step Progress">
+    <button class="step-pill active" data-goto-step="1"><span class="step-num">1</span><span>Drink</span></button>
+    <button class="step-pill" data-goto-step="2"><span class="step-num">2</span><span>Mixture</span></button>
+    <button class="step-pill" data-goto-step="3"><span class="step-num">3</span><span>Side Dish</span></button>
+  </div>
+
+  <!-- Compact Cinematic Hero -->
+  <section class="hero-compact" id="top">
+    <img class="hero-bg" src="./assets/images/hero-lounge.jpg" alt="Dark luxury cocktail lounge bar" />
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div>
+          <span class="eyebrow">India Edition · Curated Lounge</span>
+          <h1 class="hero-title">Explore Beyond <em>The Ordinary.</em></h1>
+          <p class="hero-lead">Curated drinks across India — pick your pour, customize your mix, and discover the ideal side dish.</p>
+        </div>
+        <div class="hero-steps-mini">
+          <div class="mini-flow-item">
+            <div class="n">Step 01</div>
+            <div class="t">Select Drink</div>
+          </div>
+          <div class="mini-flow-item">
+            <div class="n">Step 02</div>
+            <div class="t">Select Mixture</div>
+          </div>
+          <div class="mini-flow-item">
+            <div class="n">Step 03</div>
+            <div class="t">Select Side Dish</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Step Workspace -->
+  <main class="container" id="step-workspace"></main>
+
+  <!-- Minimal Responsible Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 THE VIRTUAL BAR · Discover. Mix. Pair.</span>
+      <span>Approximate drink strengths shown for reference. Enjoy responsibly — zero-proof options available.</span>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Bar Table Tray -->
+  <div class="bar-tray" aria-label="Your Current Selection">
+    <div class="container bar-tray-inner">
+      <div class="tray-selections">
+        <div class="tray-slot">
+          <span class="tray-slot-label">1. Drink</span>
+          <span class="tray-slot-val" id="tray-drink">Not selected</span>
+        </div>
+        <div class="tray-slot">
+          <span class="tray-slot-label">2. Mixture</span>
+          <span class="tray-slot-val" id="tray-mixture">—</span>
+        </div>
+        <div class="tray-slot">
+          <span class="tray-slot-label">3. Side Dish</span>
+          <span class="tray-slot-val" id="tray-food">None picked</span>
+        </div>
+        <div class="tray-slot">
+          <span class="tray-slot-label">Strength</span>
+          <span class="tray-slot-val" id="tray-abv" style="color:var(--accent);">0.0%</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;" id="tray-actions"></div>
+    </div>
+  </div>
+
+  <!-- Summary Modal -->
+  <div class="modal-backdrop" id="summary-modal" role="dialog" aria-modal="true" aria-label="Your Bar Table Summary">
+    <div class="modal-panel">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close summary"></button>
+      <div class="modal-body" id="summary-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

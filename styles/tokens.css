@@ -1,0 +1,69 @@
+/* THE VIRTUAL BAR — Design Tokens (Sky Blue Theme) */
+:root {
+  /* Palette — Deep Twilight Slate & Luminous Sky Blue */
+  --bg-primary: #0B1220;
+  --bg-secondary: #101A2B;
+  --bg-card: #162236;
+  --bg-elevated: #1D2D46;
+  --bg-glass: rgba(11, 18, 32, 0.84);
+
+  --accent: #38BDF8;
+  --accent-hover: #7DD3FC;
+  --accent-muted: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.36);
+
+  --text-primary: #F0F7FC;
+  --text-secondary: #9FB3C8;
+  --text-muted: #6C829B;
+  --border: #253650;
+  --border-subtle: rgba(186, 230, 253, 0.1);
+
+  /* Semantic Status */
+  --status-classic: #38BDF8;
+  --status-recognized: #5EEAD4;
+  --status-experimental: #FBBF24;
+  --status-unknown: #94A3B8;
+  --danger: #F87171;
+  --danger-bg: rgba(248, 113, 113, 0.14);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.84rem;
+  --text-base: 0.95rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: clamp(1.65rem, 2.6vw, 2.25rem);
+  --text-3xl: clamp(2.1rem, 4vw, 3.25rem);
+  --text-hero: clamp(2.65rem, 5.8vw, 4.75rem);
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --nav-height: 74px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Neon Sky-Blue Glow Tokens */
+  --neon-core: #7DD3FC;
+  --neon-border: rgba(56, 189, 248, 0.72);
+  --neon-text: 0 0 10px rgba(56, 189, 248, 0.58), 0 0 24px rgba(14, 165, 233, 0.32);
+  --neon-sm: 0 0 10px rgba(56, 189, 248, 0.35), 0 0 20px rgba(14, 165, 233, 0.16);
+  --neon-md: 0 0 14px rgba(56, 189, 248, 0.48), 0 0 32px rgba(14, 165, 233, 0.28);
+  --neon-lg: 0 0 22px rgba(56, 189, 248, 0.36), 0 0 54px rgba(14, 165, 233, 0.22);
+
+  /* Elevation */
+  --shadow-sm: 0 4px 16px rgba(2, 8, 20, 0.34);
+  --shadow-md: 0 12px 32px rgba(2, 8, 20, 0.44);
+  --shadow-lg: 0 24px 64px rgba(2, 8, 20, 0.6);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms var(--ease);
+  --t-med: 280ms var(--ease);
+  --t-slow: 460ms var(--ease);
+}
